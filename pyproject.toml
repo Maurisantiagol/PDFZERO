@@ -1,0 +1,10 @@
+[project]
+name = "localpdf"
+version = "1.0.0"
+description = "Aplicación nativa de escritorio para manipular PDFs 100% en local."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

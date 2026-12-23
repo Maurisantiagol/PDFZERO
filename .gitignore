@@ -1,0 +1,65 @@
+# Secretos y credenciales
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.crt
+*.p12
+*.jks
+*.keystore
+*secret*
+*token*
+cookies*
+*.session
+credentials*.json
+
+# Entornos virtuales y cachés Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Artefactos de compilación y temporales
+build/
+dist/
+*.log
+*.tmp
+*.bak
+*.swp
+smoke_report.json
+LocalPDF_session_*/
+
+# Binarios y archivos personales/de prueba
+*.exe
+*.msi
+*.dll
+*.so
+*.dylib
+*.zip
+*.7z
+*.rar
+*.pdf
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tiff
+output/
+test_*.png
+!assets/icons/localpdf.png
+
+# IDEs / Sistema operativo
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
