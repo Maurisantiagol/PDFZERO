@@ -1,0 +1,75 @@
+name: Build LocalPDF Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      create_draft_release:
+        description: "Crear borrador de release v1.0.0 adjuntando LocalPDF.exe"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Security audit on tracked files
+        run: python scripts/security_audit.py --all-tracked
+
+      - name: Build, test, and smoke-test LocalPDF.exe
+        shell: cmd
+        run: build_exe.bat
+
+      - name: Show smoke test report
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "build\smoke_report.json")) {
+            throw "smoke_report.json was not generated."
+          }
+          $report = Get-Content "build\smoke_report.json" -Raw | ConvertFrom-Json
+          Get-Content "build\smoke_report.json"
+          if (-not $report.passed) {
+            throw "LocalPDF.exe smoke test failed."
+          }
+
+      - name: Upload LocalPDF.exe and smoke report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocalPDF-Windows
+          path: |
+            dist/LocalPDF.exe
+            build/smoke_report.json
+          retention-days: 30
+
+      - name: Create or update draft release (optional)
+        if: github.event_name == 'workflow_dispatch' && inputs.create_draft_release == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "v1.0.0"
+          $exists = gh release view $tag --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist/LocalPDF.exe --clobber
+          } else {
+            gh release create $tag dist/LocalPDF.exe --draft --target "${{ github.ref_name }}" --title "LocalPDF $tag" --notes-file CHANGELOG.md
+          }
