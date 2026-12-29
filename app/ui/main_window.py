@@ -1,4 +1,4 @@
-"""Ventana principal de LocalPDF con barra lateral, búsqueda instantánea, recientes y temas."""
+"""Ventana principal de PDFZERO con barra lateral, búsqueda instantánea, recientes y temas."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def _create_tool_view(tool_id: str, config: AppConfig, task_manager: TaskManager
 
 
 class MainWindow(QMainWindow):
-    """Ventana principal de escritorio para LocalPDF."""
+    """Ventana principal de escritorio para PDFZERO."""
 
     def __init__(self, config: AppConfig | None = None) -> None:
         super().__init__()

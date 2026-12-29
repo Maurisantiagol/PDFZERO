@@ -3,7 +3,7 @@
 ## v1.0.0 — 2026-12-22
 
 ### Novedades principales
-- Aplicación nativa de escritorio para Windows (**PySide6 / Qt 6**, **PyMuPDF**, **Pillow**) empaquetada en un único ejecutable (`LocalPDF.exe`), 100% local y sin telemetría.
+- Aplicación nativa de escritorio para Windows (**PySide6 / Qt 6**, **PyMuPDF**, **Pillow**) empaquetada en un único ejecutable (`PDFZERO.exe`), 100% local y sin telemetría.
 - Interfaz moderna en español con barra lateral izquierda, buscador instantáneo, sección de **Recientes**, 5 categorías ordenadas y cambio entre tema **claro** y **oscuro**.
 - Flujo de trabajo uniforme en 3 pasos con **Modo Normal** (1 clic, activo por defecto) y **Modo Avanzado** desplegable por herramienta.
 - **13 herramientas completas:**

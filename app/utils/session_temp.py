@@ -28,7 +28,7 @@ class SessionTempManager:
         with self._lock:
             if self._session_dir is None or not self._session_dir.exists():
                 self._base_dir.mkdir(parents=True, exist_ok=True)
-                name = f"LocalPDF_session_{os.getpid()}_{uuid.uuid4().hex[:8]}"
+                name = f"PDFZERO_session_{os.getpid()}_{uuid.uuid4().hex[:8]}"
                 self._session_dir = self._base_dir / name
                 self._session_dir.mkdir(parents=True, exist_ok=True)
             return self._session_dir

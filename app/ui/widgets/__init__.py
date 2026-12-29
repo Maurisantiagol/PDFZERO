@@ -1,1 +1,1 @@
-"""Widgets reutilizables para LocalPDF."""
+"""Widgets reutilizables para PDFZERO."""

@@ -1,1 +1,1 @@
-"""Vistas de las 13 herramientas de LocalPDF."""
+"""Vistas de las 13 herramientas de PDFZERO."""

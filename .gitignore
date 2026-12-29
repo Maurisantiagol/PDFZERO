@@ -36,7 +36,7 @@ dist/
 *.bak
 *.swp
 smoke_report.json
-LocalPDF_session_*/
+PDFZERO_session_*/
 
 # Binarios y archivos personales/de prueba
 *.exe
@@ -55,7 +55,7 @@ LocalPDF_session_*/
 *.tiff
 output/
 test_*.png
-!assets/icons/localpdf.png
+!assets/icons/pdfzero.png
 
 # IDEs / Sistema operativo
 .vscode/

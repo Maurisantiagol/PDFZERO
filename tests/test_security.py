@@ -67,7 +67,7 @@ def test_protect_pdf_enforces_restrictions_without_explicit_owner_pw(
 def test_inspect_and_clean_metadata(multipage_pdf: Path, tmp_path: Path) -> None:
     before = inspect_metadata(multipage_pdf)
     assert before.title == "Documento Confidencial"
-    assert before.author == "Equipo LocalPDF"
+    assert before.author == "Equipo PDFZERO"
     assert before.creator == "GeneratorScript"
     assert before.has_xmp is True
 

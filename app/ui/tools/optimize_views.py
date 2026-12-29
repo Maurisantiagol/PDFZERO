@@ -187,7 +187,7 @@ class RepairPDFView(BaseToolView):
 
     def build_options(self) -> None:
         note = QLabel(
-            "LocalPDF reconstruirá las tablas internas, limpiará bytes sobrantes al inicio del archivo "
+            "PDFZERO reconstruirá las tablas internas, limpiará bytes sobrantes al inicio del archivo "
             "y rescatará todas las páginas legibles en un nuevo PDF sano (sin tocar el original)."
         )
         note.setWordWrap(True)

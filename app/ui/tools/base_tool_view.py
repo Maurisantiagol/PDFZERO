@@ -1,4 +1,4 @@
-"""Plantilla común de flujo en 3 pasos para todas las herramientas de LocalPDF."""
+"""Plantilla común de flujo en 3 pasos para todas las herramientas de PDFZERO."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""Especificación PyInstaller reproducible para compilar LocalPDF en un único ejecutable."""
+"""Especificación PyInstaller reproducible para compilar PDFZERO en un único ejecutable."""
 
 import os
 import sys
@@ -9,7 +9,7 @@ from PyInstaller.utils.hooks import collect_submodules
 block_cipher = None
 project_root = Path(SPECPATH).resolve()
 
-icon_file = str(project_root / "assets" / "icons" / "localpdf.ico")
+icon_file = str(project_root / "assets" / "icons" / "pdfzero.ico")
 exe_icon = icon_file if sys.platform == "win32" and os.path.exists(icon_file) else None
 
 hiddenimports = [
@@ -78,7 +78,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name="LocalPDF",
+    name="PDFZERO",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

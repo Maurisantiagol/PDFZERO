@@ -1,4 +1,4 @@
-"""Catálogo ordenado de categorías y herramientas de LocalPDF."""
+"""Catálogo ordenado de categorías y herramientas de PDFZERO."""
 
 from __future__ import annotations
 

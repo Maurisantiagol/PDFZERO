@@ -48,7 +48,7 @@ def test_main_window_navigation_search_theme_and_modes(tmp_path: Path, multipage
     meta_view.drop_zone.set_paths([multipage_pdf])
     app.processEvents()
     assert meta_view.table.rowCount() >= 8
-    assert meta_view.table.item(1, 1).text() == "Equipo LocalPDF"
+    assert meta_view.table.item(1, 1).text() == "Equipo PDFZERO"
 
     # Buscador instantáneo en barra lateral
     win.search_input.setText("comprimir")

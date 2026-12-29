@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal
 
-from app.core.exceptions import LocalPDFError, OperationCancelledError
+from app.core.exceptions import PDFZEROError, OperationCancelledError
 from app.utils.session_temp import get_session_temp_manager
 
 
@@ -83,7 +83,7 @@ class WorkerTask(QRunnable):
                 self.signals.finished.emit(result)
         except OperationCancelledError:
             self.signals.cancelled.emit()
-        except LocalPDFError as exc:
+        except PDFZEROError as exc:
             self.signals.error.emit(str(exc))
         except Exception as exc:
             detail = traceback.format_exc(limit=3)

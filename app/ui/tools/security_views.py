@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
 )
 
-from app.core.exceptions import LocalPDFError, ProcessingError
+from app.core.exceptions import PDFZEROError, ProcessingError
 from app.core.security import clean_metadata, inspect_metadata, protect_pdf, unlock_pdf
 from app.ui.catalog import ToolSpec
 from app.ui.tools.base_tool_view import BaseToolView
@@ -192,7 +192,7 @@ class CleanMetadataView(BaseToolView):
             return
         try:
             meta = inspect_metadata(paths[0])
-        except LocalPDFError as exc:
+        except PDFZEROError as exc:
             self.meta_status.setText(str(exc))
             return
 

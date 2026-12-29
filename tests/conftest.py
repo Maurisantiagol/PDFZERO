@@ -42,7 +42,7 @@ def multipage_pdf(tmp_path: Path) -> Path:
     doc.set_metadata(
         {
             "title": "Documento Confidencial",
-            "author": "Equipo LocalPDF",
+            "author": "Equipo PDFZERO",
             "subject": "Pruebas automatizadas",
             "keywords": "pdf, local, test",
             "creator": "GeneratorScript",
@@ -54,7 +54,7 @@ def multipage_pdf(tmp_path: Path) -> Path:
         '<x:xmpmeta xmlns:x="adobe:ns:meta/">'
         '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
         '<rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/">'
-        "<dc:creator>Equipo LocalPDF XMP</dc:creator>"
+        "<dc:creator>Equipo PDFZERO XMP</dc:creator>"
         "</rdf:Description></rdf:RDF></x:xmpmeta>"
         '<?xpacket end="w"?>'
     )

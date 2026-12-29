@@ -1,4 +1,4 @@
-name: Build LocalPDF Windows EXE
+name: Build PDFZERO Windows EXE
 
 on:
   push:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       create_draft_release:
-        description: "Crear borrador de release v1.0.0 adjuntando LocalPDF.exe"
+        description: "Crear o actualizar borrador de release v1.0.0 adjuntando PDFZERO.exe"
         required: false
         type: boolean
         default: false
@@ -35,7 +35,7 @@ jobs:
       - name: Security audit on tracked files
         run: python scripts/security_audit.py --all-tracked
 
-      - name: Build, test, and smoke-test LocalPDF.exe
+      - name: Build, test, and smoke-test PDFZERO.exe
         shell: cmd
         run: build_exe.bat
 
@@ -48,15 +48,15 @@ jobs:
           $report = Get-Content "build\smoke_report.json" -Raw | ConvertFrom-Json
           Get-Content "build\smoke_report.json"
           if (-not $report.passed) {
-            throw "LocalPDF.exe smoke test failed."
+            throw "PDFZERO.exe smoke test failed."
           }
 
-      - name: Upload LocalPDF.exe and smoke report artifacts
+      - name: Upload PDFZERO.exe and smoke report artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: LocalPDF-Windows
+          name: PDFZERO-Windows
           path: |
-            dist/LocalPDF.exe
+            dist/PDFZERO.exe
             build/smoke_report.json
           retention-days: 30
 
@@ -67,9 +67,12 @@ jobs:
         shell: pwsh
         run: |
           $tag = "v1.0.0"
-          $exists = gh release view $tag --json tagName 2>$null
+          gh release view $tag --json tagName 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag dist/LocalPDF.exe --clobber
+            gh release delete-asset $tag LocalPDF.exe -y 2>$null
+            $global:LASTEXITCODE = 0
+            gh release edit $tag --title "PDFZERO $tag" --notes-file CHANGELOG.md
+            gh release upload $tag dist/PDFZERO.exe --clobber
           } else {
-            gh release create $tag dist/LocalPDF.exe --draft --target "${{ github.ref_name }}" --title "LocalPDF $tag" --notes-file CHANGELOG.md
+            gh release create $tag dist/PDFZERO.exe --draft --target "${{ github.ref_name }}" --title "PDFZERO $tag" --notes-file CHANGELOG.md
           }

@@ -20,7 +20,7 @@ def get_resource_path(relative_path: str) -> Path:
 def get_app_icon_path() -> Path:
     """Devuelve el icono principal adecuado para el sistema operativo."""
     if sys.platform == "win32":
-        ico = get_resource_path("assets/icons/localpdf.ico")
+        ico = get_resource_path("assets/icons/pdfzero.ico")
         if ico.exists():
             return ico
-    return get_resource_path("assets/icons/localpdf.png")
+    return get_resource_path("assets/icons/pdfzero.png")

@@ -15,11 +15,11 @@ def default_config_path() -> Path:
     """Ubicación estándar por sistema operativo para la configuración local."""
     if sys.platform == "win32":
         local_app_data = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-        return Path(local_app_data) / "LocalPDF" / "config.json"
+        return Path(local_app_data) / "PDFZERO" / "config.json"
     xdg_config = os.environ.get("XDG_CONFIG_HOME")
     if xdg_config:
-        return Path(xdg_config) / "LocalPDF" / "config.json"
-    return Path.home() / ".config" / "LocalPDF" / "config.json"
+        return Path(xdg_config) / "PDFZERO" / "config.json"
+    return Path.home() / ".config" / "PDFZERO" / "config.json"
 
 
 @dataclass

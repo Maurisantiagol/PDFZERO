@@ -1,4 +1,4 @@
-"""Punto de entrada principal de LocalPDF (GUI y modo --smoke-test para verificación)."""
+"""Punto de entrada principal de PDFZERO (GUI y modo --smoke-test para verificación)."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def _run_smoke_test(report_path: Path | None) -> int:
 
     # 3. Ventana principal y las 13 vistas
     try:
-        with tempfile.TemporaryDirectory(prefix="localpdf_smoke_cfg_") as cfg_dir:
+        with tempfile.TemporaryDirectory(prefix="pdfzero_smoke_cfg_") as cfg_dir:
             cfg = AppConfig.load(Path(cfg_dir) / "config.json")
             win = MainWindow(config=cfg)
             for spec in TOOLS:
@@ -83,7 +83,7 @@ def _run_smoke_test(report_path: Path | None) -> int:
 
     # 4. Flujo real extremo a extremo de las 13 herramientas
     core_results: dict[str, bool] = {}
-    with tempfile.TemporaryDirectory(prefix="localpdf_smoke_core_") as tmp_str:
+    with tempfile.TemporaryDirectory(prefix="pdfzero_smoke_core_") as tmp_str:
         tmp = Path(tmp_str)
         try:
             # Generar PDFs e imagen de prueba
@@ -98,7 +98,7 @@ def _run_smoke_test(report_path: Path | None) -> int:
                 p.insert_text((72, 72), f"Documento A pagina {i + 1}")
                 if i == 0:
                     p.insert_image(fitz.Rect(72, 120, 360, 340), filename=str(img_path))
-            doc_a.set_metadata({"title": "Smoke", "author": "LocalPDF"})
+            doc_a.set_metadata({"title": "Smoke", "author": "PDFZERO"})
             doc_a.save(str(pdf_a))
             doc_a.close()
 

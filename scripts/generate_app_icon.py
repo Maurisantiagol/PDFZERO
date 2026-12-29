@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el emblema vectorial e iconos (SVG, PNG y ICO multi-resolución) de LocalPDF."""
+"""Genera el emblema vectorial e iconos (SVG, PNG y ICO multi-resolución) de PDFZERO."""
 
 from __future__ import annotations
 
@@ -135,9 +135,9 @@ def _draw_icon(size: int = 1024) -> Image.Image:
 
 def main() -> None:
     ICONS_DIR.mkdir(parents=True, exist_ok=True)
-    svg_path = ICONS_DIR / "localpdf.svg"
-    png_path = ICONS_DIR / "localpdf.png"
-    ico_path = ICONS_DIR / "localpdf.ico"
+    svg_path = ICONS_DIR / "pdfzero.svg"
+    png_path = ICONS_DIR / "pdfzero.png"
+    ico_path = ICONS_DIR / "pdfzero.ico"
 
     svg_path.write_text(SVG_CONTENT, encoding="utf-8")
 

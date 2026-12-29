@@ -1,13 +1,13 @@
-# LocalPDF
+# PDFZERO
 
 Aplicación nativa de escritorio para Windows que reúne **13 herramientas PDF esenciales** con procesamiento **100% local**, interfaz moderna en español (tema claro/oscuro) y modos **Normal** y **Avanzado**.
 
 ---
 
-## Ubicación de `LocalPDF.exe`
+## Ubicación de `PDFZERO.exe`
 
-- **Compilación local en Windows:** `dist\LocalPDF.exe` (generado al ejecutar `build_exe.bat`).
-- **Compilación automatizada (GitHub Actions / Releases):** descarga el artefacto `LocalPDF-Windows` en la pestaña **Actions** o desde la sección **Releases** del repositorio (los binarios `.exe` no se versionan dentro del historial de Git).
+- **Compilación local en Windows:** `dist\PDFZERO.exe` (y copia automática en `%USERPROFILE%\Downloads\PDFZERO.exe` al ejecutar `build_exe.bat` fuera de CI).
+- **Compilación automatizada (GitHub Actions / Releases):** descarga el artefacto `PDFZERO-Windows` en la pestaña **Actions** o desde la sección **Releases** del repositorio (los binarios `.exe` no se versionan dentro del historial de Git).
 
 ---
 
@@ -17,16 +17,17 @@ Aplicación nativa de escritorio para Windows que reúne **13 herramientas PDF e
 - Windows 10/11 (64 bits)
 - Python 3.12
 
-### Recompilar `LocalPDF.exe` en un paso
+### Recompilar `PDFZERO.exe` en un paso
 ```bat
 build_exe.bat
 ```
 El script realiza automáticamente:
 1. Creación/activación de `.venv` e instalación de `requirements.txt`.
-2. Verificación del icono multi-resolución `assets\icons\localpdf.ico`.
+2. Verificación del icono multi-resolución `assets\icons\pdfzero.ico`.
 3. Ejecución completa de pruebas con `pytest`.
-4. Compilación de archivo único (`--onefile --windowed`) mediante `PyInstaller LocalPDF.spec`.
-5. Prueba de humo del ejecutable real (`dist\LocalPDF.exe --smoke-test --smoke-report build\smoke_report.json`).
+4. Compilación de archivo único (`--onefile --windowed`) mediante `PyInstaller PDFZERO.spec`.
+5. Prueba de humo del ejecutable real (`dist\PDFZERO.exe --smoke-test --smoke-report build\smoke_report.json`).
+6. Copia automática de `PDFZERO.exe` a `%USERPROFILE%\Downloads\PDFZERO.exe` cuando se ejecuta localmente en Windows.
 
 ### Ejecutar desde código fuente
 ```bash
