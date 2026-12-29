@@ -22,3 +22,10 @@
   13. Limpiar metadatos (inspección y borrado total de metadatos estándar y XML/XMP).
 - Validación real de firmas (`%PDF-` y formatos de imagen), escritura atómica sin sobrescribir originales y limpieza automática de temporales por sesión.
 - Suite automatizada en `pytest`, script reproducible `build_exe.bat`, workflow de compilación en Windows y auditoría de seguridad previa a commit/push.
+
+### Correcciones y mejoras de UX (Organizar páginas)
+- Corregido el fallo que dejaba espacios vacíos grandes al soltar páginas al final (`Movement.Static` en lugar de `Movement.Snap`).
+- Línea vertical de inserción visible entre cualquier par de páginas (y pegada tras la última página al arrastrar al espacio vacío).
+- Zonas de color interactivas **Enviar al inicio** (azul) y **Enviar al final** (verde) que admiten soltar páginas o hacer clic sobre ellas.
+- Indicador de nueva posición (`#N • Pág. M`) cuando una hoja cambia de lugar.
+

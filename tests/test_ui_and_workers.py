@@ -140,3 +140,76 @@ def test_task_manager_progress_and_cancel() -> None:
     assert done_cancel is True
     assert cancelled_flag == [True]
     assert mgr.wait_for_done(2000)
+
+
+def test_thumbnail_grid_reorder_insert_between_and_edge_zones() -> None:
+    import io
+    from PIL import Image
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QListWidget
+    from app.ui.widgets.thumbnail_grid import ThumbnailGridWidget
+
+    app = _get_app()
+    widget = ThumbnailGridWidget()
+    widget.resize(760, 480)
+    widget.show()
+
+    thumbs: list[bytes] = []
+    for color in ((220, 60, 60), (60, 180, 90), (60, 110, 220), (220, 170, 50)):
+        buf = io.BytesIO()
+        Image.new("RGB", (120, 160), color).save(buf, format="PNG")
+        thumbs.append(buf.getvalue())
+
+    widget.load_thumbnails(thumbs)
+    app.processEvents()
+
+    # 1. Evita la regresión de Movement.Snap que dejaba huecos grandes al final.
+    assert widget.grid.movement() == QListWidget.Movement.Static
+
+    r0 = widget.grid.visualItemRect(widget.grid.item(0))
+    r1 = widget.grid.visualItemRect(widget.grid.item(1))
+    r3 = widget.grid.visualItemRect(widget.grid.item(3))
+
+    # 2. Detección precisa al inicio (izquierda de pág. 1).
+    idx_start, line_start = widget.grid.compute_drop_target(QPoint(max(0, r0.left() + 5), r0.center().y()))
+    assert idx_start == 0
+    assert line_start is not None
+
+    # 3. Detección precisa entre pág. 1 y pág. 2.
+    between_x = (r0.right() + r1.left()) // 2
+    idx_mid, line_mid = widget.grid.compute_drop_target(QPoint(between_x, r0.center().y()))
+    assert idx_mid == 1
+    assert line_mid is not None
+    assert r0.right() - 8 <= line_mid.center().x() <= r1.left() + 8
+
+    # 4. Soltar muy a la derecha / abajo inserta justo pegado tras la última página.
+    idx_end, line_end = widget.grid.compute_drop_target(QPoint(740, r3.center().y() + 80))
+    assert idx_end == 4
+    assert line_end is not None
+    assert abs(line_end.left() - r3.right()) <= 16
+
+    # 5. Insertar pág. 3 entre pág. 1 y pág. 2.
+    widget.move_rows([2], 1)
+    assert [op.page_index for op in widget.get_operations()] == [0, 2, 1, 3]
+    assert "#2" in widget.grid.item(1).text()
+
+    # 6. Zonas de color: Enviar al inicio / Enviar al final (con selección).
+    widget.grid.clearSelection()
+    widget.grid.item(3).setSelected(True)
+    widget.move_selected_to_start()
+    assert [op.page_index for op in widget.get_operations()] == [3, 0, 2, 1]
+
+    widget.grid.clearSelection()
+    widget.grid.item(0).setSelected(True)
+    widget.move_selected_to_end()
+    assert [op.page_index for op in widget.get_operations()] == [0, 2, 1, 3]
+
+    # 7. Reordenamiento múltiple y restablecimiento (desde [0, 2, 1, 3], mover filas 0 y 2 -> [2, 3, 0, 1]).
+    widget.move_rows([0, 2], 4)
+    assert [op.page_index for op in widget.get_operations()] == [2, 3, 0, 1]
+
+    widget.reset_all()
+    assert [op.page_index for op in widget.get_operations()] == [0, 1, 2, 3]
+
+    widget.close()
+
